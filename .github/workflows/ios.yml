@@ -26,7 +26,7 @@ jobs:
           ditto "$RUNNER_TEMP/Build/Build/Products/Release-iphoneos/LuCLIPS.app" Payload/LuCLIPS.app
           app=Payload/LuCLIPS.app
           plutil -lint "$app/Info.plist"
-          lipo -verify_arch arm64 "$app/LuCLIPS"
+          lipo "$app/LuCLIPS" -verify_arch arm64
           test -s "$app/Bridge.js"
           test -s "$app/mux.min.js"
           test -s "$app/Assets.car"
